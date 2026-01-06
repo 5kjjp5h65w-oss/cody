@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月付制方案详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .card-type {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .card-duration {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .price {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .total-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+        
+        .example {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .features {
+            margin: 20px 0;
+        }
+        
+        .feature {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .feature:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-name {
+            font-weight: 500;
+        }
+        
+        .feature-value {
+            font-weight: 600;
+        }
+        
+        .penalty {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .penalty-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #e74c3c;
+        }
+        
+        .view-details {
+            text-align: center;
+            margin-top: 15px;
+            color: #3498db;
+            font-weight: 600;
+        }
+        
+        /* 不同卡种的配色 */
+        .year-card .card-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+        
+        .half-year-card .card-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .semester-card .card-header {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .quarter-card .card-header {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+        }
+        
+        .bimonthly-card .card-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .monthly-card .card-header {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>月付制方案</h1>
+            <p class="subtitle">多种卡种选择，满足您的不同需求 - 点击卡片查看详情</p>
+        </header>
+        
+        <div class="card-container">
+            <!-- 一年卡 -->
+            <a href="一年卡.html" class="card year-card">
+                <div class="card-header">
+                    <div class="card-type">一年卡</div>
+                    <div class="card-duration">12个月服务</div>
+                </div>
+                <div class="card-content">
+                    <div class="price">
+                        <div class="total-price">2488元</div>
+                        <div class="example">费用示例：299+199×11</div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-name">免费停卡次数</span>
+                            <span class="feature-value">2次</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-name">是否可转卡</span>
+                            <span class="feature-value">可转1次</span>
+                        </div>
+                    </div>
+                    <div class="penalty">
+                        <div class="penalty-title">违约金计算</div>
+                        <div>按剩余费用的10%计算</div>
+                    </div>
+                    <div class="view-details">点击查看详情 →</div>
+                </div>
+            </a>
+            
+            <!-- 半年卡 -->
+            <a href="半年卡.html" class="card half-year-card">
+                <div class="card-header">
+                    <div class="card-type">半年卡</div>
+                    <div class="card-duration">6个月服务</div>
+                </div>
+                <div class="card-content">
+                    <div class="price">
+                        <div class="total-price">1344元</div>
+                        <div class="example">费用示例：299+209×5</div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-name">免费停卡次数</span>
+                            <span class="feature-value">1次</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-name">是否可转卡</span>
+                            <span class="feature-value">不可转</span>
+                        </div>
+                    </div>
+                    <div class="penalty">
+                        <div class="penalty-title">违约金计算</div>
+                        <div>按剩余费用的10%计算</div>
+                    </div>
+                    <div class="view-details">点击查看详情 →</div>
+                </div>
+            </a>
+            
+            <!-- 学期卡 -->
+            <a href="学期卡.html" class="card semester-card">
+                <div class="card-header">
+                    <div class="card-type">学期卡</div>
+                    <div class="card-duration">4个月服务</div>
+                </div>
+                <div class="card-content">
+                    <div class="price">
+                        <div class="total-price">956元</div>
+                        <div class="example">费用示例：299+219×3</div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-name">免费停卡次数</span>
+                            <span class="feature-value">1次</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-name">是否可转卡</span>
+                            <span class="feature-value">不可转</span>
+                        </div>
+                    </div>
+                    <div class="penalty">
+                        <div class="penalty-title">违约金计算</div>
+                        <div>按剩余费用的10%计算</div>
+                    </div>
+                    <div class="view-details">点击查看详情 →</div>
+                </div>
+            </a>
+            
+            <!-- 季度卡 -->
+            <a href="季度卡.html" class="card quarter-card">
+                <div class="card-header">
+                    <div class="card-type">季度卡</div>
+                    <div class="card-duration">3个月服务</div>
+                </div>
+                <div class="card-content">
+                    <div class="price">
+                        <div class="total-price">757元</div>
+                        <div class="example">费用示例：299+229×2</div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-name">免费停卡次数</span>
+                            <span class="feature-value">可付费停卡</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-name">是否可转卡</span>
+                            <span class="feature-value">不可转</span>
+                        </div>
+                    </div>
+                    <div class="penalty">
+                        <div class="penalty-title">违约金计算</div>
+                        <div>按剩余费用的10%计算</div>
+                    </div>
+                    <div class="view-details">点击查看详情 →</div>
+                </div>
+            </a>
+            
+            <!-- 双月卡 -->
+            <a href="双月卡.html" class="card bimonthly-card">
+                <div class="card-header">
+                    <div class="card-type">双月卡</div>
+                    <div class="card-duration">2个月服务</div>
+                </div>
+                <div class="card-content">
+                    <div class="price">
+                        <div class="total-price">538元</div>
+                        <div class="example">费用示例：299+239</div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-name">免费停卡次数</span>
+                            <span class="feature-value">可付费停卡</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-name">是否可转卡</span>
+                            <span class="feature-value">不可转</span>
+                        </div>
+                    </div>
+                    <div class="penalty">
+                        <div class="penalty-title">违约金计算</div>
+                        <div>按剩余费用的10%计算</div>
+                    </div>
+                    <div class="view-details">点击查看详情 →</div>
+                </div>
+            </a>
+            
+            <!-- 单月卡 -->
+            <a href="单月卡.html" class="card monthly-card">
+                <div class="card-header">
+                    <div class="card-type">单月卡</div>
+                    <div class="card-duration">1个月服务</div>
+                </div>
+                <div class="card-content">
+                    <div class="price">
+                        <div class="total-price">299元</div>
+                        <div class="example">费用示例：299</div>
+                    </div>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-name">免费停卡次数</span>
+                            <span class="feature-value">不可停</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-name">是否可转卡</span>
+                            <span class="feature-value">不可转</span>
+                        </div>
+                    </div>
+                    <div class="penalty">
+                        <div class="penalty-title">违约金计算</div>
+                        <div>不适用</div>
+                    </div>
+                    <div class="view-details">点击查看详情 →</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
